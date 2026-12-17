@@ -7,7 +7,7 @@ that surround them.
 Fourteen chapters, 141 searchable sections, four original figures. Opens in any browser
 with no installation and no network.
 
-**Live:** <https://allanronalddones-beep.github.io/ALLAN-PROJECTS-ZACHRY/rotary-equipment-handbook/general-reference/>
+**Live:** <https://allanronalddones-beep.github.io/ZACHRY-ENGINEERING-REFERENCES/rotary-equipment-handbook/general-reference/>
 
 ---
 

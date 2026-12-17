@@ -6,7 +6,7 @@ Engineering references, handbooks and calculators — each one a self-contained 
 site that runs in any browser with no installation, no licence and no network once the
 page is open.
 
-🔗 **Live site:** https://allanronalddones-beep.github.io/ALLAN-PROJECTS-ZACHRY/
+🔗 **Live site:** https://allanronalddones-beep.github.io/ZACHRY-ENGINEERING-REFERENCES/
 
 ---
 
@@ -116,23 +116,22 @@ own [README](rotary-equipment-handbook/centrifugal-pumps/README.md).
 
 ## GitHub Pages
 
-Served from the repository root of branch `main`, deployed by the workflow in
-[`.github/workflows/pages.yml`](.github/workflows/pages.yml). Every push to `main`
-rebuilds and republishes the site, usually within a minute or two. Progress is on the
-**Actions** tab.
+Served by **branch deployment**: Settings → Pages → Source: **Deploy from a branch**,
+branch `main`, folder `/ (root)`. The site is plain static files at the repository root,
+so there is no workflow and no build step — every push to `main` republishes within a
+minute or two. Progress is on the **Actions** tab (`pages build and deployment`).
 
 `.nojekyll` at the root is what stops GitHub trying to process the files with Jekyll —
 **keep it there**, or folders and files beginning with an underscore will stop being
 served.
 
-**Pages has to be switched on once, by hand:** Settings → Pages → Source: **GitHub
-Actions**. The workflow cannot do this for you — creating a Pages site is an admin-level
-API call and a workflow's `GITHUB_TOKEN` never holds admin rights. After that one step,
-every push republishes automatically and the Pages settings should not need touching
-again.
+**The Pages URL follows the repository name.** GitHub redirects the repository URL after
+a rename, but it does **not** redirect the old `github.io` address — the old Pages URL
+simply returns 404. If the repository is ever renamed again, update the live-site links
+in this README and in each tool's README in the same commit.
 
-If the site goes down, re-run the workflow from the Actions tab before changing any
-setting.
+If the site goes down, check Settings → Pages first (source still `main` / root), then
+re-run the latest `pages build and deployment` run from the Actions tab.
 
 ---
 
