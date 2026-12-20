@@ -16,11 +16,14 @@ page is open.
 |---|---|---|
 | [Rotating Equipment General Reference](rotary-equipment-handbook/general-reference/) | ✅ Live | `rotary-equipment-handbook/general-reference/` |
 | [Centrifugal Pump Knowledge Base](rotary-equipment-handbook/centrifugal-pumps/) | ✅ Live | `rotary-equipment-handbook/centrifugal-pumps/` |
+| [Piping Engineering Field Study Guide](piping-handbook/field-study-guide/) | ✅ Live | `piping-handbook/field-study-guide/` |
 | Material Selection per API 610 | 🔸 Planned | — |
 | Performance Evaluation | 🔸 Planned | — |
 | Centrifugal Compressors | 🔸 Planned | — |
 | Steam & Gas Turbines | 🔸 Planned | — |
 | Fans & Blowers | 🔸 Planned | — |
+| Two-Phase Pipe Hydraulics | 🔸 Planned | — |
+| Line Sizing Calculator | 🔸 Planned | — |
 
 ---
 
@@ -34,6 +37,13 @@ inside it.
 ├── index.html                          Engineering Tools Database — the hub
 ├── .nojekyll                           stops GitHub running Jekyll over the site
 ├── README.md                           this file
+│
+├── piping-handbook/
+│   ├── index.html                      handbook hub — lists its tools
+│   └── field-study-guide/              a tool — one self-contained HTML file
+│       ├── index.html                  the whole guide: content, CSS and figures
+│       ├── README.md                   how that tool is built
+│       └── NOTICE.md                   copyright, provenance and verification status
 │
 └── rotary-equipment-handbook/
     ├── index.html                      handbook hub — lists its tools
@@ -111,6 +121,30 @@ python build.py --serve      # build, then serve at http://localhost:8975
 
 Requires Python 3 only — standard library, nothing to install. Full detail in that tool's
 own [README](rotary-equipment-handbook/centrifugal-pumps/README.md).
+
+---
+
+## Working on the piping field study guide
+
+A **single hand-written HTML file** — no generator, no build step and no dependency, not
+even a stylesheet. Edit `index.html` directly, then check the page still balances:
+
+```bash
+cd piping-handbook/field-study-guide
+python3 -c "
+import re; h=open('index.html').read()
+[print(t, len(re.findall('<'+t+'[ >]',h)), h.count('</'+t+'>')) for t in ['section','div','svg','table']]"
+```
+
+Two traps worth knowing: **figures are numbered in document order** and cross-referenced
+from body text, so renumber both together; and **HTML `<b>` does not work inside an SVG
+`<text>` element** — it silently breaks the element, so use `<tspan font-weight="700">`.
+
+⚠ Unlike the rotating equipment references, this guide was compiled from a third-party
+training course and several worked examples retain that course's problem setups. The
+position is set out in that tool's
+[NOTICE](piping-handbook/field-study-guide/NOTICE.md) and needs settling before the link
+is shared outside the organization.
 
 ---
 
