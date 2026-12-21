@@ -140,11 +140,13 @@ Two traps worth knowing: **figures are numbered in document order** and cross-re
 from body text, so renumber both together; and **HTML `<b>` does not work inside an SVG
 `<text>` element** — it silently breaks the element, so use `<tspan font-weight="700">`.
 
-⚠ Unlike the rotating equipment references, this guide was compiled from a third-party
-training course and several worked examples retain that course's problem setups. The
-position is set out in that tool's
-[NOTICE](piping-handbook/field-study-guide/NOTICE.md) and needs settling before the link
-is shared outside the organization.
+⚠ Unlike the rotating equipment references, this guide's scope and module sequence came
+from a third-party training course. **The eighteen worked examples that carried that
+course's problem setups were rewritten**, so all twenty-three in the guide are now
+constructed and solved here — and the guide is cleared for the public site. Keep it that way: a new worked example goes in only
+if you computed it. The full position, including the nine items still flagged as
+unverified, is in that tool's
+[NOTICE](piping-handbook/field-study-guide/NOTICE.md).
 
 ---
 

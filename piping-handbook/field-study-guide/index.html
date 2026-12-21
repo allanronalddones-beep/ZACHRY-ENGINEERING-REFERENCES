@@ -694,15 +694,17 @@
         <figcaption>Fig. 1 — Same pipe, same centerline velocity: laminar spreads the loss across the whole radius; turbulent dumps nearly all of it into a thin near-wall layer, where wall shear stress — and entry-region pressure drop — peaks.</figcaption>
       </div>
 
-      <div class="worked">
-        <span class="label">Worked — regime check, three fluids, one pipe</span>
-        <div class="calc">50 mm ID pipe, same volumetric setup for water / gasoline / air
-A = (π/4)D² = 0.00196 m²
+            <div class="worked">
+        <span class="label">Worked — one pipe, one flow rate, three fluids</span>
+        <div class="calc">NPS 2 Sch 40 line · ID 52.48 mm · A = 2.163×10⁻³ m²
+Q̇ = 3.0 m³/h = 8.333×10⁻⁴ m³/s  →  <b>u = 0.385 m/s in all three cases</b>
 
-Water    ṁ=0.05 kg/s → u=0.025 m/s → <span class="result">Re ≈ 1,270 — laminar</span>
-Water    ṁ=0.10 kg/s → u=0.05  m/s → <span class="result">Re ≈ 2,540 — transitional</span>
-Water    ṁ=0.50 kg/s → u=0.25  m/s → <span class="result">Re ≈ 12,700 — turbulent</span>
-Air (same ṁ range)              → <span class="result">Re ≈ 70,900 – 709,000 — turbulent throughout</span></div>
+Water, 30 °C          ρ=995.7  μ=0.797×10⁻³  → <span class="result">Re ≈ 25,300 — turbulent</span>
+Corrosion inhibitor   ρ=950    μ=0.120 (120 cP) → <span class="result">Re ≈ 160 — laminar</span>
+Air, 30 °C, 1 atm     ρ=1.165  μ=18.6×10⁻⁶  → <span class="result">Re ≈ 1,270 — laminar</span>
+
+Three regimes, three friction correlations — and nothing changed
+but the fluid.</div>
       </div>
       <p style="font-size:.88rem;color:var(--ink-soft);">Same pipe, same mass flow rate — swapping water for air moved the regime from marginal-laminar to deep turbulent. <b>Re bakes in fluid, velocity, and geometry simultaneously</b> — it's the only number you need to classify a single-phase flow.</p>
 
@@ -853,14 +855,22 @@ Air (same ṁ range)              → <span class="result">Re ≈ 70,900 – 709
       </div>
       <p style="font-size:.88rem;color:var(--ink-soft);"><b>Aging factor:</b> corrosion, erosion, and scale can push friction factor to <b>5–10× the new-pipe value</b>. Design margin, not an afterthought — budget for it on carbon steel process lines. Expect roughly <b>±15% uncertainty</b> on any Moody-based ΔP estimate, new-pipe or not.</p>
 
-      <div class="worked">
-        <span class="label">Worked — Type 1 problem (D, Q known → solve ΔP)</span>
-        <div class="calc">Water 20°C, Q=0.04 m³/s, L=1,600 m, D=200 mm commercial steel
-ε=0.0457 mm → ε/D = 2.3×10⁻⁴
-u = Q/A = 1.278 m/s → Re ≈ 223,580
-Selander:  f_D = 4·[3.8·log₁₀(10/Re + 0.2·ε/D)]⁻²
-                = <span class="result">f_D = 0.0162</span>
-→ Δh_f = f_D·(L/D)·(u²/2g)   [feed into pump duty-point selection]</div>
+            <div class="worked">
+        <span class="label">Worked — Type 1 (D and Q̇ known → solve ΔP), safety shower header</span>
+        <div class="calc">NPS 3 Sch 40 carbon steel · ID 77.92 mm · A = 4.769×10⁻³ m² · L = 85 m
+Q̇ = 6.31 L/s = 0.00631 m³/s   (five stations at 20 gpm simultaneously)
+Water 25 °C: ρ = 997 kg/m³, μ = 0.891×10⁻³ Pa·s
+ε = 0.0457 mm → ε/D = 5.87×10⁻⁴
+
+u  = Q̇/A                 = 1.323 m/s
+Re = ρuD/μ               = 115,400  → turbulent
+Colebrook, converged     → <span class="result">f_D = 0.0203</span>
+
+Δh_f = f_D·(L/D)·(u²/2g) = 0.0203 × (85/0.07792) × (1.323²/19.62)
+     = <span class="result">1.98 m  =  0.19 bar</span>
+
+Direct, no iteration — that is what makes it a Type 1. Carry the
+0.19 bar into the residual-pressure check against 30 psi at the fixture.</div>
       </div>
 
       <div class="field">
@@ -910,10 +920,12 @@ Selander:  f_D = 4·[3.8·log₁₀(10/Re + 0.2·ε/D)]⁻²
         <div class="formula"><span class="fname">Head loss</span><code>h_e = (u₁ − u₂)² / 2g</code></div>
         <div class="formula"><span class="fname">Loss-coefficient form</span><code>h_e = k_e · u₁²/2g</code></div>
       </div>
-      <div class="worked">
-        <span class="label">Worked — enlargement, D₁=150mm → D₂=300mm, Q=0.2 m³/s</span>
-        <div class="calc">u₁ = Q/A₁ = 11.31 m/s
-h_e = (u₁²/2g)·(1 − D₁²/D₂²)²   =   <span class="result">h_e = 3.67 m</span></div>
+            <div class="worked">
+        <span class="label">Worked — sudden enlargement, NPS 4 → NPS 8 Sch 40, Q̇ = 0.03 m³/s</span>
+        <div class="calc">ID 102.26 → 202.74 mm · A₁ = 8.213×10⁻³ · A₂ = 3.228×10⁻² m²
+u₁ = 3.653 m/s   u₂ = 0.929 m/s
+
+h_e = (u₁ − u₂)² / 2g = (2.723)² / 19.62  =  <span class="result">0.378 m</span></div>
       </div>
 
       <h3>Sudden contraction — needs an empirical Cc, momentum alone won't give it</h3>
@@ -922,14 +934,16 @@ h_e = (u₁²/2g)·(1 − D₁²/D₂²)²   =   <span class="result">h_e = 3.67
         <div class="formula"><span class="fname">Head loss</span><code>h_c = Kc · u₂²/2g</code></div>
         <div class="formula"><span class="fname">Default rule</span><code>Cc unknown → use Kc = 0.5</code><span class="frange">D₁ = D₂ → Kc = 0</span></div>
       </div>
-      <div class="worked">
-        <span class="label">Worked — contraction, D₁=300mm → D₂=150mm, Q=0.2 m³/s</span>
-        <div class="calc">u₂ = Q/A₂ = 11.31 m/s
+            <div class="worked">
+        <span class="label">Worked — sudden contraction, NPS 8 → NPS 4 Sch 40, same Q̇ = 0.03 m³/s</span>
+        <div class="calc">u₂ = Q̇/A₂ = 3.653 m/s   (the velocity in the SMALL bore)
 Cc not given → Kc = 0.5
-h_c = 0.5·(u₂²/2g)   =   <span class="result">h_c = 3.26 m</span>
 
-Same diameter ratio, same flow: contraction (3.26 m) &lt; enlargement (3.67 m).
-Losing area costs less head than gaining it, for the same ratio.</div>
+h_c = 0.5 × (3.653² / 19.62)  =  <span class="result">0.340 m</span>
+
+Same two diameters, same flow, opposite direction:
+contraction 0.340 m &lt; enlargement 0.378 m — about 10% less.
+Losing area costs less head than gaining it.</div>
       </div>
 
       <h3>Entrance / exit losses at tank or vessel connections</h3>
@@ -949,8 +963,8 @@ Losing area costs less head than gaining it, for the same ratio.</div>
       <h3>Valves classified by the resistance they offer</h3>
       <p style="font-size:.9rem;">Before reaching for a K value, note <b>why</b> the value is what it is: resistance follows the internal flow path. A valve whose bore matches the pipe when fully open contributes almost nothing; a valve that forces the flow through turns contributes a great deal. This is Module 16's globe-body geometry seen from the hydraulic side, and it is why the K for a globe valve is roughly <b>twenty times</b> that of a gate valve.</p>
       <div class="flag">
-        <span class="label">K values in the source are not consistent — always use the real table</span>
-        Across the course's own worked problems the same fitting carries values differing by up to <b>3×</b>: gate valve K quoted as <b>0.07, 0.15 and 0.5</b>; globe valve as <b>5.8 and 10</b>. <b>Always use the actual Crane 410M or vendor table for the specific size and end connection in hand</b>, not a remembered figure. The numbers in this guide's data sheet are the course's worked-problem values and are illustrative only.
+        <span class="label">A remembered K value is wrong at every size but one</span>
+        A single tabulated K is only valid at one nominal size. Crane 410M defines valve and fitting resistance as a multiple of <b>f_T</b>, the fully-turbulent friction factor for clean commercial steel at that nominal size — and f_T falls as size rises (roughly 0.027 at NPS 1, 0.017 at NPS 8, 0.013 at NPS 24). A gate valve at 8 f_T is therefore K ≈ 0.22 at NPS 1 but K ≈ 0.14 at NPS 8; a globe valve at 340 f_T is K ≈ 9.2 against K ≈ 5.8. That is the whole spread you will see quoted for "the" gate or globe valve K — it is not disagreement between sources, it is the size argument being dropped. <b>Take K from Crane 410M or the vendor curve for the specific size, end connection and percentage open in hand.</b> The K values used in the worked examples in this guide are stated at their size and are illustrative of the method, not a substitute for that lookup.
       </div>
       <h3>Valves &amp; fittings — three competing methods</h3>
       <ul class="deflist">
@@ -958,15 +972,22 @@ Losing area costs less head than gaining it, for the same ratio.</div>
         <li><span class="term">Crane 410M method</span> — K expressed as a multiple of f_T (the fully-turbulent friction factor for clean commercial steel at that nominal size). More size-consistent than raw K tables.</li>
         <li><span class="term">Equivalent length</span> — converts the fitting to "an extra length of straight pipe" and folds it into L in Darcy-Weisbach.</li>
       </ul>
-      <div class="worked">
-        <span class="label">Worked — Crane-method iterative sizing, two reservoirs</span>
-        <div class="calc">Q=0.02 m³/s water, Δz=54 m, ΔP=400 kPa, L=200 m
-fittings: 2 gate valves (K=0.5) + 1 globe (K=10) + entry (K=0.8)
+            <div class="worked">
+        <span class="label">Worked — Type 3 (Q̇ and ΔP known → solve D), tank-to-tank transfer</span>
+        <div class="calc">Q̇ = 0.012 m³/s water 25 °C · static lift Δz = 18 m · pump head 32 m · L = 140 m
+Fittings: 2 gate (K=0.2) + 1 globe (K=6) + 4 LR elbows (K=0.3) + entry 0.5 + exit 1.0
+ΣK = 9.1          Head available for friction = 32 − 18 = <b>14.0 m</b>
 
-Iter 1: d=50 mm   → u=10.18 m/s → balance = −385 m  (reject)
-Iter 2: d=68.97mm → u=5.35 m/s, Re=3.68×10⁶, f_D=0.0192 → balance = 0.039 m (accept)
+Iter 1  d = 110.0 mm → u=1.263  Re=155,400  f=0.0189 → h= 2.69 m   balance +11.31  reject
+Iter 2  d = 102.3 mm → u=1.460  Re=167,100  f=0.0189 → h= 3.80 m   balance +10.20  reject
+Iter 3  d =  90.0 mm → u=1.886  Re=190,000  f=0.0190 → h= 7.00 m   balance  +7.00  reject
+Iter 4  d =  77.9 mm → u=2.518  Re=219,500  f=0.0191 → h=14.03 m   balance  −0.03  <span class="result">accept</span>
 
-<span class="result">Required pipe diameter ≈ 68.97 mm</span></div>
+<span class="result">NPS 3 Sch 40 (ID 77.92 mm) — the available head is consumed almost exactly.</span>
+
+Read the velocity before you sign it off: 2.52 m/s sits at the top of the
+usual liquid range, and the selection has no margin left. One size up costs
+little and buys both.</div>
       </div>
 
       <div class="field">
@@ -1069,20 +1090,24 @@ Iter 2: d=68.97mm → u=5.35 m/s, Re=3.68×10⁶, f_D=0.0192 → balance = 0.039
         <div class="formula"><span class="fname">Governing condition</span><code>h_f1 = h_f2</code><span class="frange">equal head loss, both branches, same two nodes</span></div>
       </div>
       <p style="font-size:.88rem;">Solved by guess-and-correct: assume a split, compute Re/f/h_f per branch, check h_f1 vs h_f2, adjust, repeat.</p>
-      <div class="worked">
-        <span class="label">Worked — two-branch network, converged split</span>
-        <div class="calc">L₁=L₂=60m, D₁=100mm, D₂=150mm, Q̇_total=0.05 m³/s
+            <div class="worked">
+        <span class="label">Worked — two parallel branches, converged split</span>
+        <div class="calc">L₁ = L₂ = 45 m · Branch A: NPS 3 Sch 40 (ID 77.92 mm)
+                 · Branch B: NPS 4 Sch 40 (ID 102.26 mm)
+Q̇_total = 0.020 m³/s · water 25 °C
 
-Iter 2: Q̇₁=0.0128, Q̇₂=0.0372 m³/s
-        h_f1=1.54 m, h_f2=1.534 m  → Δ=0.07m (≈0.45%, converged)
+Converged on the governing condition h_f1 = h_f2:
+  Q̇_A = 0.00655 m³/s    h_f = 1.123 m
+  Q̇_B = 0.01345 m³/s    h_f = 1.123 m
 
-<span class="result">Split: Branch 1 = 21.7% · Branch 2 = 78.3%</span>
-Flow finds the least-resistance path — the larger, shorter-effective branch
-carries more than 3× the smaller one.</div>
+<span class="result">Split: Branch A = 32.7% · Branch B = 67.3%</span>
+
+Flow finds the least-resistance path — a 31% larger bore carries
+slightly more than twice the flow, because friction scales on roughly d⁵.</div>
       </div>
       <div class="flag">
         <span class="label">Don't skip minor losses on a parallel check</span>
-        Same course's worked reservoir-to-reservoir example: total flow rate <b>without</b> minor losses came out to 0.1396 m³/s; adding fitting losses (dominated by a single globe valve at ~83% of one branch's resistance) dropped it to <b>0.11 m³/s — a ~21% reduction.</b> Neglecting minor losses on a parallel network doesn't just shift the numbers slightly, it can invalidate the whole capacity check.
+        Take the network solved above and give each branch the fittings it would really carry — branch A: sharp entrance 0.5, four LR elbows at 0.30, gate valve 0.15, globe valve 6.0, exit 1.0 (<b>ΣK = 8.85</b>); branch B: the same less the globe, plus a swing check at 2.0 (<b>ΣK = 4.85</b>). Hold the same 1.123 m of available head and re-solve: total flow falls from <b>0.0200 to 0.0155 m³/s — a 22.7% reduction</b>, with branch A losing 25.3% and branch B 21.4%. The fittings are <b>42% and 37%</b> of each branch's total resistance respectively. Neglecting minor losses on a parallel network doesn't just shift the numbers slightly, it can invalidate the whole capacity check — and note that the <i>split</i> barely moves (32.7/67.3 → 31.6/68.4), so a split that looks right is no evidence the total is.
       </div>
 
       <h3>Header pipes — distributed draw-off</h3>
@@ -1149,17 +1174,30 @@ carries more than 3× the smaller one.</div>
       <div class="formula-row">
         <div class="formula"><span class="fname">Correction per iteration</span><code>ΔQ̇ = −Σ(K̄Q̇²) / Σ(2K̄|Q̇|)</code></div>
       </div>
-      <div class="worked">
-        <span class="label">Worked — two-loop network, iteration progress</span>
-        <div class="calc">Initial loop sums:  Loop A-B-C-A = 3,039.2 m   Loop B-D-C-B = −1,080.9 m
+            <div class="worked">
+        <span class="label">Worked — two-loop network, convergence by iteration</span>
+        <div class="calc">Nodes A, B, C, D. Inflow 0.12 m³/s at A; draw-off 0.05 at C and 0.07 at D.
+Loop I = A-B-C-A · Loop II = B-D-C-B · sharing pipe B–C.
+K̄ = 8fL/(π²gd⁵) with f = 0.02:
+  K̄_AB=1,449   K̄_BC=4,754   K̄_CA=1,449   K̄_BD=1,690   K̄_DC=5,705
 
-Iter 1: ΔQ̇(ABCA)=−0.02, ΔQ̇(BDCB)=+0.013 m³/s
-        → loop sums fall to  358 m  /  75 m
+Assumed start, satisfying node continuity everywhere:
+  AB +0.070   BC +0.020   CA −0.050   BD +0.050   DC −0.020
 
-Iter 2: ΔQ̇(ABCA)=−0.03, ΔQ̇(BDCB)=−0.0017 m³/s
-        → loop sums fall to  <span class="result">64 m  /  4.5 m</span>  — still converging</div>
+Iter 1   Loop I  Σ h_f = +5.379 m → ΔQ̇ = −0.01000
+         Loop II Σ h_f = +1.468 m → ΔQ̇ = −0.00298
+Iter 2   Loop I  Σ h_f = +0.801 m → ΔQ̇ = −0.00170
+         Loop II Σ h_f = +0.118 m → ΔQ̇ = −0.00022
+Iter 3   Loop I  Σ h_f = +0.038 m → ΔQ̇ = −0.00008
+Iter 4   Loop I  Σ h_f = +0.002 m → <span class="result">converged</span>
+
+<span class="result">AB +0.0582 · BC +0.0114 · CA −0.0618 · BD +0.0468 · DC −0.0232 m³/s</span>
+
+Each loop sum falls by roughly an order of magnitude per pass. That rate
+is the check that the method is working — a sum that stalls or oscillates
+means the shared pipe is being corrected twice.</div>
       </div>
-      <p style="font-size:.82rem;color:var(--ink-faint);">Figures as transcribed from the source lecture; a couple of intermediate inflow values in the raw transcript were internally inconsistent (flagged during extraction). Treat the numbers as illustrative of the method's convergence behavior, not as a value to cite — verify independently before reuse.</p>
+      <p style="font-size:.82rem;color:var(--ink-faint);">K̄ values above assume a fixed f = 0.02 so the iteration can be followed by hand; a real solution re-evaluates f from the Colebrook equation at each pass, which changes the converged flows by a few percent but not the convergence behaviour. Treat the numbers as illustrative of the method, and re-solve with size-correct K̄ before citing any flow.</p>
 
       <div class="field">
         <span class="label">Field application — the NGL2 safety shower header IS this problem</span>
@@ -1227,14 +1265,19 @@ Iter 2: ΔQ̇(ABCA)=−0.03, ΔQ̇(BDCB)=−0.0017 m³/s
         <div class="formula"><span class="fname">Elastic pipe</span><code>C = √[(K/ρ) / (1 + (K/E)(Di/t))]</code><span class="frange">K=bulk modulus, E=pipe Young's modulus</span></div>
       </div>
       <p style="font-size:.88rem;color:var(--ink-soft);">Pipe wall stretch absorbs some of the shock — an elastic pipe always gives a <b>lower</b> sonic velocity, longer Tp, and (via Joukowsky below) a lower pressure spike than the rigid-pipe idealization.</p>
-      <div class="worked">
-        <span class="label">Worked — regime classification, NPS 10 Sch 40, L=800 m, water 25°C</span>
-        <div class="calc">Rigid:   C=1463 m/s  → Tp = 2L/C = 1.08 s
-Elastic: C=1398 m/s  → Tp = 2L/C = 1.23 s   (elasticity always lengthens Tp)
+            <div class="worked">
+        <span class="label">Worked — transient classification, NPS 6 Sch 40, L = 450 m, water 25 °C</span>
+        <div class="calc">ρ = 997 kg/m³ · K = 2.24 GPa · E = 200 GPa · Di = 154.08 mm · t = 7.11 mm
 
-Td = 0.8 s  →  Td &lt; Tp (both cases)   → <span class="result">water hammer</span>
-Td = 1.0 s  →  Td ≈/&lt; Tp (both cases)  → <span class="result">water hammer</span>
-Td = 3.5 s  →  Td ≫ Tp (both cases)     → <span class="result">surge</span></div>
+Rigid:    C = √(K/ρ)                      = 1,499 m/s → Tp = 2L/C = 0.600 s
+Elastic:  C = √[(K/ρ)/(1 + (K/E)(Di/t))]  = 1,345 m/s → Tp = 2L/C = 0.669 s
+
+Td = 0.40 s → Td &lt; Tp in both cases          → <span class="result">water hammer</span>
+Td = 0.65 s → rigid says SURGE, elastic says HAMMER → <span class="result">hammer</span>
+Td = 2.50 s → Td ≫ Tp in both cases          → <span class="result">surge</span>
+
+The middle case is the one that matters. The rigid idealisation would have
+classified it as a surge and sized the protection for the wrong event.</div>
       </div>
 
       <h3>Pressure rise / drop — putting a number on the spike</h3>
@@ -1243,15 +1286,18 @@ Td = 3.5 s  →  Td ≫ Tp (both cases)     → <span class="result">surge</span
         <div class="formula"><span class="fname">Instant opening (drop)</span><code>Zt = Zr_max² / (2Z)</code><span class="frange">Z = static head, m</span></div>
         <div class="formula"><span class="fname">Slow closure (Lyon 1982)</span><code>Z_R = Z_R,max·(2L/CTd)·√(1+Zo/Z_R,max−(Zo/Z_R,max)²)</code><span class="frange">Zo = L·u₀/(g·Td)</span></div>
       </div>
-      <div class="worked">
-        <span class="label">Worked — Joukowsky, NPS 10 commercial steel, Q̇=0.15 m³/s</span>
-        <div class="calc">u=2.95 m/s, ρ=998.3 kg/m³
+            <div class="worked">
+        <span class="label">Worked — Joukowsky on the same NPS 6 line, Q̇ = 0.040 m³/s</span>
+        <div class="calc">A = 1.865×10⁻² m² → u = 2.145 m/s
 
-Rigid:   C=1477.3 m/s → ΔP = ρCΔu = <span class="result">43.5 bar</span>
-Elastic: C=1297.6 m/s → ΔP = ρCΔu = <span class="result">38.19 bar</span>
+Rigid:    ΔP = ρ·C·Δu = 997 × 1,499 × 2.145 = <span class="result">32.1 bar</span>
+Elastic:  ΔP = ρ·C·Δu = 997 × 1,345 × 2.145 = <span class="result">28.8 bar</span>
+
+Axial force at a dead end or bend, elastic case:
+F = ΔP·A = 28.8 bar × 1.865×10⁻² m² = <span class="result">53.6 kN</span>
 
 Pressure rise depends on initial VELOCITY, not initial pressure —
-a low-pressure, high-velocity line can still deliver a severe spike.</div>
+a low-pressure, high-velocity line still delivers a severe spike.</div>
       </div>
 
       <h3>Axial force &amp; component ratings — why the spike matters structurally</h3>
@@ -1310,14 +1356,17 @@ a low-pressure, high-velocity line can still deliver a severe spike.</div>
           </tbody>
         </table>
       </div>
-      <div class="worked">
-        <span class="label">Worked — NPS 14 Sch 40 carbon steel, S=1%, comparing all three</span>
-        <div class="calc">n=0.013, C=140, f_D≈0.02 (assumed)
-Di=0.3333m, A=0.0873 m², Rh=0.0833 m
+            <div class="worked">
+        <span class="label">Worked — NPS 8 Sch 40 running full at S = 0.5%, all three equations</span>
+        <div class="calc">Di = 202.74 mm · A = 0.03228 m² · Rh = D/4 = 0.05069 m
 
-Manning:        Q̇ = <span class="result">0.128 m³/s</span>  (lowest of the three)
-Hazen-Williams: Q̇ = 0.150 m³/s
-Darcy-Weisbach: Q̇ = 0.158 m³/s</div>
+Manning         n = 0.013 → Q̇ = <span class="result">0.0240 m³/s</span>   u = 0.745 m/s   (lowest)
+Hazen-Williams  C = 140   → Q̇ = <span class="result">0.0335 m³/s</span>   u = 1.039 m/s   (highest)
+Darcy-Weisbach  f = 0.02  → Q̇ = <span class="result">0.0322 m³/s</span>   u = 0.997 m/s
+
+Same pipe, same slope, <span class="result">40% spread between lowest and highest answer.</span>
+Manning is both the conservative choice and the best supported for
+fully-filled pipe — which is why it is the one to quote.</div>
       </div>
       <p style="font-size:.88rem;color:var(--ink-soft);">Typical service: condensate return, process drains, cooling tower systems. Design water conditions run ~16°C, ~3 m/s, up to NPS 72.</p>
 
@@ -1326,16 +1375,22 @@ Darcy-Weisbach: Q̇ = 0.158 m³/s</div>
         <li><b>Design for ~50% fill</b>, with both ends vented to atmosphere, at low velocity — the combination that avoids slug formation entirely (per J.A. Wingate). A slug can trap a vacuum pocket behind it; its collapse is a water-hammer event in a line nobody designed to take one.</li>
         <li>Sizing tool: nomographs plotting <span class="term">d/D</span> (fill ratio, x-axis) against three ratios — <span class="term">Q̇/Q̇_full</span>, <span class="term">A_p/A</span>, <span class="term">u_p/u_full</span>.</li>
       </ul>
-      <div class="worked">
-        <span class="label">Worked — size a pipe for 0.04 m³/s at 50% fill, S=1%, n=0.013</span>
-        <div class="calc">At d/D=0.5: Q̇/Q̇_full = 0.4  →  required full-pipe flow = 0.04/0.4 = 0.1 m³/s
+            <div class="worked">
+        <span class="label">Worked — size a gravity drain for 0.025 m³/s at the 50% design fill, S = 0.5%</span>
+        <div class="calc">At d/D = 0.5 the geometry gives the ratio directly:
+  A_p = A/2 · P_wet = πD/2 · R_h,p = (πD²/8)/(πD/2) = D/4 = R_h,full
+  R_h is unchanged, so with the same n:  Q̇_p / Q̇_full = A_p/A = <b>0.50 exactly</b>
 
-NPS 16 Sch40: Q̇_full=0.183 m³/s  — oversized
-NPS 14 Sch40: Q̇_full=0.128 m³/s  — still oversized
-NPS 12 Sch40: Q̇_full=0.0995 m³/s — short by 0.0005 m³/s
-NPS 12 Sch30: Q̇_full=0.1029 m³/s — <span class="result">selected</span> (surplus 0.0029 m³/s)
+Required full-pipe capacity = 0.025 / 0.50 = <b>0.0500 m³/s</b>   (n = 0.013)
 
-u_full=1.35 m/s, u_partial=1.08 m/s (ratio 0.8)</div>
+NPS  8 Sch 40   Di = 202.74 mm   Q̇_full = 0.0240   short
+NPS 10 Sch 40   Di = 254.46 mm   Q̇_full = 0.0441   short
+NPS 10 Sch 20   Di = 260.40 mm   Q̇_full = 0.0469   short
+NPS 12 Sch 40   Di = 303.23 mm   Q̇_full = 0.0704   <span class="result">selected</span>
+
+<span class="result">Designing to 50% fill costs two line sizes over a full-bore design.</span>
+What it buys is freedom from slug formation and the vacuum collapse
+behind it — in a drain with none of a process line's wall margin.</div>
       </div>
 
       <div class="field">
@@ -2055,12 +2110,33 @@ bare pipe is typically 55–70% of a carbon-steel line's installed weight.</div>
       <h3>Pressure–temperature ratings <span class="ref">B16.5 §2.1</span></h3>
       <p style="font-size:.9rem;">The rating is the <b>maximum allowable working gauge pressure in bar at a given temperature in °C</b>, non-shock. Seven classes: <b>150 · 300 · 400 · 600 · 900 · 1500 · 2500</b>.</p>
       <div class="worked">
-        <span class="label">Worked — how a class derates with temperature (Group 3.14 material, Class 300)</span>
-        <div class="calc">At  50 °C   →  allowable working gauge pressure = <span class="result">48.6 bar</span>
-At 538 °C   →  allowable working gauge pressure = <span class="result">25.2 bar</span>
+        <span class="label">Worked — choosing a flange class for 18 bar g at 250 °C (A105, Material Group 1.1)</span>
+        <div class="calc">ASME B16.5 Table 2-1.1, Group 1.1 (A105 / A106 Gr B / A216 WCB)
+Working gauge pressure, bar:
 
-Same flange. Same class. <span class="result">Roughly half the pressure capability across the range.</span>
-Selecting a class from its ambient number alone over-rates every hot line in the plant.</div>
+                    −29→38 °C   150 °C   200 °C   250 °C   300 °C   538 °C
+   Class 150           19.6      15.8     13.8     12.1     10.2      1.4
+   Class 300           51.1      45.1     43.8     41.9     39.8      5.9
+
+STEP 1 — Class 150 judged on its AMBIENT number
+         19.6 &gt; 18 bar g  →  <span class="result">looks adequate. This is the trap.</span>
+
+STEP 2 — Class 150 at the DESIGN temperature, 250 °C
+         12.1 &lt; 18 bar g  →  <span class="result">FAILS — short by 33%</span>
+
+STEP 3 — Class 300 at 250 °C
+         41.9 &gt; 18 bar g  →  <span class="result">SELECT CLASS 300 · margin 2.33×</span>
+
+CROSS-CHECK the metric column against the customary column
+   (1 psi = 0.0689476 bar; the two tables are the same ratings)
+   300 °F = 149 °C   230 psig = 15.86 bar   vs 15.8 at 150 °C   ✓
+   400 °F = 204 °C   200 psig = 13.79 bar   vs 13.8 at 200 °C   ✓
+   500 °F = 260 °C   170 psig = 11.72 bar   vs 12.1 at 250 °C   ✓ (250 &lt; 260)
+  1000 °F = 538 °C    20 psig =  1.38 bar   vs  1.4 at 538 °C   ✓
+
+Across the full range Class 150 falls 19.6 → 1.4 bar — <span class="result">93% of its
+ambient capability is gone by 538 °C.</span> Selecting a class from its
+ambient number alone over-rates every hot line in the plant.</div>
       </div>
       <ol class="chain">
         <li><b>At a given temperature, a higher class number gives a higher allowable pressure.</b></li>
@@ -2071,7 +2147,7 @@ Selecting a class from its ambient number alone over-rates every hot line in the
       </ol>
       <div class="flag">
         <span class="label">Source corrections — two items from the transcript</span>
-        The source lecture states <i>"as working temperature decreases there is a significant decrease in allowable working gauge pressure"</i>. That is <b>inverted</b> — its own table shows pressure falling from 48.6 bar at 50 °C to 25.2 bar at 538 °C, i.e. allowable pressure <b>decreases as temperature increases</b>. Separately, the spiral-serrated finish roughness is spoken as <b>"3.175 mm and 6.35 mm"</b>; those are almost certainly <b>micrometres</b>, consistent with every other finish in the same table. Do not carry either figure as spoken.
+        A statement in circulation — <i>"as working temperature decreases there is a significant decrease in allowable working gauge pressure"</i> — is <b>inverted</b>. Every column in B16.5 Table 2-1.1 runs the other way: Group 1.1 Class 300 falls from 51.1 bar at ambient to 5.9 bar at 538 °C. Allowable pressure <b>decreases as temperature increases</b>, because the basic allowable stress of the flange material does. Separately, the spiral-serrated finish roughness is spoken as <b>"3.175 mm and 6.35 mm"</b>; those are almost certainly <b>micrometres</b>, consistent with every other finish in the same table. Do not carry either figure as spoken.
       </div>
 
       <div class="field">
@@ -2634,22 +2710,27 @@ SUPPLEMENTARY ESSENTIAL; QW-403.8/.9/.11 are ESSENTIAL.</div>
         <b>What matters is the TOTAL accumulated exposure — total hours for static fatigue, total cycles for cyclic fatigue — NOT whether the load was applied in one stretch or in instalments.</b>
       </div>
       <div class="worked">
-        <span class="label">Worked — the same specimen, three duty patterns</span>
-        <div class="calc">STATIC FATIGUE — specimen fails after 2,400 hours under sustained load F
+        <span class="label">Worked — one specimen, two damage mechanisms, same endurance number</span>
+        <div class="calc">STATIC FATIGUE — the specimen fails after 3,600 hours under sustained load F
 
-  F applied continuously        → <span class="result">2,400 h = 100 days</span>
-  F applied 12 h per day        → <span class="result">200 days</span>
-  F applied  6 h per day        → <span class="result">400 days</span>
+  F applied continuously        → <span class="result">3,600 h = 150 days</span>
+  F applied 8 h per shift, 1 shift/day → <span class="result">450 days</span>
+  F applied 4 h per day         → <span class="result">900 days</span>
 
-CYCLIC FATIGUE — specimen fails at 2,400 cycles of amplitude F
+CYCLIC FATIGUE — the specimen fails at 3,600 cycles of amplitude F
   (one cycle = 0 → F → 0 → −F → 0)
 
-  1 cycle per day               → <span class="result">2,400 days</span>
-  1 cycle every 2 days          → <span class="result">4,800 days</span>
+  1 cycle per day               → <span class="result">3,600 days ≈ 9.9 years</span>
+  1 cycle every 3 days          → <span class="result">10,800 days ≈ 29.6 years</span>
 
-COMBINED: sustained load Y with cyclic amplitude F runs
+Same number, 3,600. Under static fatigue it is <b>hours of exposure</b>;
+under cyclic fatigue it is <b>reversals</b>. Clock time is not the variable
+in either case — <span class="result">duty is.</span>
+
+COMBINED: a sustained load Y with cyclic amplitude F runs
 Y → Y+F → Y → Y−F → Y, <span class="result">mean value Y, not zero</span> —
-the specimen experiences BOTH static and cyclic fatigue.</div>
+the specimen takes BOTH static and cyclic damage, and the two
+accumulate on different counters.</div>
       </div>
       <p style="font-size:.88rem;color:var(--ink-soft);">The reference count for piping design is Module 28's figure: <b>20-year plant life = 7,200 cycles</b> at one cycle per day over 360 days per year. Module 19's flexibility exemption uses a related but different threshold — <b>fewer than 7,000 cycles</b> — and the two should not be conflated.</p>
 
@@ -2688,24 +2769,31 @@ the specimen experiences BOTH static and cyclic fatigue.</div>
 
       <h3>Worked — how much stress the sustained loads actually contribute</h3>
       <div class="worked">
-        <span class="label">Worked — DN 400 (NPS 16) STD, 2 m span between anchored nozzles, 38 bar, room temperature</span>
-        <div class="calc">Pipe data (B36.10M): D_o = 406.4 mm, t = 9.53 mm, 93.27 kg/m
-D_i = 387.34 mm · I = 2.34e-4 m⁴ · Z = 1.152e-3 m³
-A_p = 0.011887 m² (wall) · A = 0.1179 m² (bore)
-Insulation 127 mm calcium silicate @ 240.28 kg/m³ · fluid SG 1.0
-Gate valve 1,765 kg at mid-span, as a point load
-BOTH ENDS ANCHORED → use the FIXED-support bending moment
+        <span class="label">Worked — NPS 8 Sch 40, 3 m span between anchored nozzles, 25 bar g at 150 °C</span>
+        <div class="calc">Pipe data (B36.10M): D_o = 219.1 mm, t = 8.18 mm, D_i = 202.74 mm
+A_p = 0.0054203 m² (wall) · A_f = 0.032283 m² (bore)
+I = 3.019×10⁻⁵ m⁴ · Z = I/(D_o/2) = <b>2.7555×10⁻⁴ m³</b>
+Plain-end mass = 7,850 × A_p = 42.55 kg/m → 417.4 N/m
+Insulation 75 mm mineral wool @ 100 kg/m³ · hydrotest water @ 1,000 kg/m³
+180 kg valve at mid-span, as a point load
+BOTH ENDS ANCHORED → use the FIXED-fixed moment, M = wL²/12
+Point load converted on equal-moment basis: W·L/8 = w·L²/12 → w = 1.5W/L
 
-Case 1  pipe self-weight   w =   914.98 N/m   → S_L = <span class="result">0.265 MPa</span>
-Case 2  + insulation       w =   501.84 N/m   → S_L = <span class="result">0.409 MPa</span>
-Case 3  + fluid            w = 1,156.43 N/m   → S_L = <span class="result">0.744 MPa</span>
-Case 4  + gate valve       w = 25,971.98 N/m  → S_L = <span class="result">8.25 MPa</span>
-        (point load converted: W·L²/8 = w·L²/12; total w = 28,545 N/m)
-Case 5  + internal pressure
-        S_L = P·D_o/(4t) = 40.51 MPa;  + bending 8.25
-        → <span class="result">S_L = 48.76 MPa</span>   and   <span class="result">S_H = 2·S_L = 75.36 MPa</span></div>
+Case 1  pipe self-weight     w =   417.4 N/m  →  S_b = <span class="result">1.136 MPa</span>
+Case 2  + insulation (68.0)  w =   485.4 N/m  →  S_b = <span class="result">1.321 MPa</span>
+Case 3  + water    (316.7)   w =   802.1 N/m  →  S_b = <span class="result">2.183 MPa</span>
+Case 4  + valve    (882.9)   w = 1,685.0 N/m  →  S_b = <span class="result">4.586 MPa</span>
+        (W = 180 × 9.81 = 1,766 N → equivalent UDL 1.5 × 1,766/3 = 882.9 N/m)
+Case 5  + internal pressure, P = 2.5 MPa
+        S_lp = P·D_o/(4t) = 2.5 × 219.1/(4 × 8.18) = 16.74 MPa
+        → <span class="result">S_L = 16.74 + 4.59 = 21.33 MPa</span>
+        and  S_h = P·D_o/(2t) = <span class="result">33.48 MPa</span>  (= 2 × S_lp)
+
+CODE CHECK §302.3.5(c): S_L ≤ S_h at temperature.
+A106 Gr B at 150 °C → S_h = 137.9 MPa.
+<span class="result">21.33 / 137.9 = 15.5% utilisation — ample.</span></div>
       </div>
-      <p style="font-size:.88rem;color:var(--ink-soft);"><b>Read the progression.</b> Pipe, insulation and fluid together contribute under 1 MPa. <b>The single valve contributes 7.5 MPa — more than ten times the rest of the dead weight combined.</b> Point loads dominate sustained bending, which is why valve and specialty locations drive support placement, not pipe weight.</p>
+      <p style="font-size:.88rem;color:var(--ink-soft);"><b>Read the progression, and read it twice.</b> Pipe, insulation and water together contribute 2.18 MPa of bending. <b>The single 180 kg valve adds 2.40 MPa on its own — more than the pipe, the insulation and the contents combined.</b> Point loads dominate sustained bending, which is why valve and specialty locations drive support placement, not pipe weight. Then note the second lesson: <b>internal pressure contributes 16.74 MPa, nearly four times all the mechanical load put together.</b> On a short, well-supported span the sustained check is a pressure check wearing a dead-weight costume — which is exactly why §302.3.5(c) tests S_L against S_h and not against a bending allowable.</p>
 
       <h3>Occasional loads — and the acceptance rule</h3>
       <div class="formula-row">
@@ -2723,58 +2811,66 @@ Case 5  + internal pressure
       <h3>Thermal load — the number that shocks people</h3>
       <div class="worked">
         <span class="label">Worked — force a pair of anchors exerts on a fully restrained pipe</span>
-        <div class="calc">Carbon steel, DN 400 / NPS 16 STD. Installed 21 °C, operating 100 °C.
-D_o = 0.4064 m · t = 9.53 mm · A_p = 0.011887 m²
-α  = 1 mm/m           (B31.3 Table C1M, linear thermal expansion)
-E  = 198,000 MPa      (B31.3 Table C6)
+        <div class="calc">NPS 8 Sch 40 carbon steel, A106 Gr B. Installed 21 °C, operating 150 °C.
+D_o = 0.2191 m · t = 8.18 mm · A_p = 0.0054203 m²
+Δ = 1.55 mm/m         (B31.3 Table C-1, TOTAL linear expansion 21 → 150 °C)
+E = 199,000 MPa       (B31.3 Table C-6 at 150 °C)
 
-F_c = A_p · E · α = 0.011887 × 198,000e6 × 0.001
-    = <span class="result">2,353,626 N ≈ 2.35 MILLION NEWTONS</span>
+The pipe cannot move, so the free expansion becomes strain:
+  ε   = 1.55 mm/m = 1.55 × 10⁻³  (dimensionless)
+  S_L = E · ε = 199,000 × 1.55×10⁻³ = <span class="result">308.4 MPa</span>
+  F_c = A_p · S_L = 0.0054203 × 308.4×10⁶
+      = <span class="result">1,671,900 N ≈ 1.67 MILLION NEWTONS (170 tonne-force)</span>
 
-S_L = E · α = 198,000e6 × 0.001 = <span class="result">198 MPa</span>
+CROSS-CHECK via the coefficient form (α = 11.7×10⁻⁶ /°C, ΔT = 129 °C):
+  ε   = 11.7×10⁻⁶ × 129 = 1.509 mm/m
+  S_L = 199,000 × 1.509×10⁻³ = <span class="result">300.4 MPa</span> — 2.6% from the
+  tabulated route. Use Table C-1 directly; the coefficient form is the
+  sanity check, not the answer.
 
-Cross-check via the coefficient form (α = 12.1e-6 /°C, ΔT = 79 °C):
-S_L = 198,000 × 12.1e-6 × 79 = <span class="result">189 MPa</span>
-CAEPIPE for the same case: <span class="result">193.9 MPa</span>
+ALLOWABLE: A106 Gr B at 150 °C → 137.9 MPa
+<span class="result">308.4 &gt; 137.9 — exceeded 2.24× → THE ROUTING IS NOT ACCEPTABLE</span>
 
-ALLOWABLE STRESS = 165.5 MPa
-<span class="result">193.9 &gt; 165.5 → THE ROUTING IS NOT SAFE</span></div>
+Note what the answer does NOT contain: the span length. A fully
+restrained straight run develops the same stress and the same anchor
+force whether it is 3 m long or 300 m long. <span class="result">Length buys you
+nothing; only a change of direction does.</span></div>
       </div>
-      <p style="font-size:.88rem;color:var(--ink-soft);">Note what the numbers say: <b>a 79 °C rise on a restrained 16-inch line generates more stress than 38 bar of internal pressure did in the previous worked problem</b> (198 MPa against 48.76 MPa). Thermal restraint, not pressure, is what breaks badly-routed lines.</p>
+      <p style="font-size:.88rem;color:var(--ink-soft);">Note what the numbers say: <b>a 129 °C rise on a restrained NPS 8 line generates roughly fourteen times the longitudinal stress that 25 bar of internal pressure did in the previous worked problem</b> (308.4 MPa against a total sustained S_L of 21.33 MPa on the same pipe). Thermal restraint, not pressure, is what breaks badly-routed lines — and no wall thickness fixes it, because both the induced stress E·ε and the allowable scale with the same cross-section.</p>
 
-      <h3>The flexibility ladder — four fixes, measured</h3>
+      <h3>The flexibility ladder — what developed length is worth</h3>
       <div class="minidiagram">
-        <svg viewBox="0 0 900 300" role="img" aria-label="Bar chart of the computed stress ratio S sub E over S sub A for five routings of the same problem. The original straight rigid routing is at 1.17, exceeding the allowable limit of 1.0 and marked unsafe. Changing the nozzle orientation gives 0.65. Turning one nozzle ninety degrees and adding a loop gives 0.22. Introducing a U loop gives 0.15, the safest. A bellows distributes stresses uniformly with no deflection.">
-          <text x="16" y="20" font-size="12.5" font-weight="700" fill="currentColor">Same pipe, same duty — what the routing is worth</text>
-          <text x="16" y="38" font-size="11" fill="currentColor" opacity=".65" font-family="ui-monospace,Consolas,monospace">computed stress ratio S_E / S_A · allowable limit = 1.0</text>
+        <svg viewBox="0 0 900 300" role="img" aria-label="Bar chart of the ASME B31.3 paragraph 319.4.1(c) exemption criterion for five routings between the same two anchors. The direct three-leg run at 233.3 exceeds the K-one limit of 211.9 and is not exempt. Adding a one metre offset leg gives 110.1, a two metre offset gives 63.8, a two by two metre U loop gives 29.3 and a three by two metre U loop gives 16.7, all exempt.">
+          <text x="16" y="20" font-size="12.5" font-weight="700" fill="currentColor">Same two anchors, same duty — what developed length is worth</text>
+          <text x="16" y="38" font-size="11" fill="currentColor" opacity=".65" font-family="ui-monospace,Consolas,monospace">B31.3 §319.4.1(c) criterion D_o·y/(L−U)² · exempt if ≤ K₁ · NPS 8, 21→150 °C, K₁ = 211.9</text>
 
-          <line x1="620" y1="56" x2="620" y2="258" stroke="var(--flag)" stroke-width="2" stroke-dasharray="5 4"/>
-          <text x="628" y="70" font-size="11.5" font-weight="700" fill="var(--flag)">S_A limit = 1.0</text>
+          <line x1="548" y1="60" x2="548" y2="286" stroke="var(--flag)" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="544" y="54" font-size="11.5" font-weight="700" fill="var(--flag)" text-anchor="end">K&#8321; = 211.9 &mdash; exemption ceiling</text>
 
           <g font-size="12">
-            <text x="16" y="92" fill="currentColor" font-weight="600">Straight, rigid — no flexibility</text>
-            <rect x="330" y="78" width="340" height="20" fill="var(--flag)" opacity=".8"/>
-            <text x="680" y="93" font-size="12" font-weight="700" fill="var(--flag)" font-family="ui-monospace,Consolas,monospace">1.17 — UNSAFE (193.9 MPa)</text>
+            <text x="16" y="92" fill="currentColor" font-weight="600">Direct run &mdash; 3 legs, L = 5.5 m</text>
+            <rect x="330" y="78" width="240" height="20" fill="var(--flag)" opacity=".8"/>
+            <text x="600" y="93" font-size="12" font-weight="700" fill="var(--flag)" font-family="ui-monospace,Consolas,monospace">233.3 &mdash; NOT EXEMPT (10% over)</text>
 
-            <text x="16" y="136" fill="currentColor" font-weight="600">Change the nozzle orientation</text>
-            <rect x="330" y="122" width="189" height="20" fill="var(--amber)" opacity=".8"/>
-            <text x="529" y="137" font-size="12" font-weight="700" fill="var(--amber)" font-family="ui-monospace,Consolas,monospace">0.65 — safe (107.5 MPa)</text>
+            <text x="16" y="136" fill="currentColor" font-weight="600">+1 m offset leg, L = 6.5 m</text>
+            <rect x="330" y="122" width="113" height="20" fill="var(--amber)" opacity=".8"/>
+            <text x="600" y="137" font-size="12" font-weight="700" fill="var(--amber)" font-family="ui-monospace,Consolas,monospace">110.1 &mdash; exempt, 1.9&#215; inside</text>
 
-            <text x="16" y="180" fill="currentColor" font-weight="600">Turn nozzle 90° + add a loop</text>
-            <rect x="330" y="166" width="64" height="20" fill="var(--good)" opacity=".8"/>
-            <text x="404" y="181" font-size="12" font-weight="700" fill="var(--good)" font-family="ui-monospace,Consolas,monospace">0.22 — stress moves to the bends</text>
+            <text x="16" y="180" fill="currentColor" font-weight="600">+2 m offset leg, L = 7.5 m</text>
+            <rect x="330" y="166" width="66" height="20" fill="var(--good)" opacity=".8"/>
+            <text x="600" y="181" font-size="12" font-weight="700" fill="var(--good)" font-family="ui-monospace,Consolas,monospace">&#160;63.8 &mdash; exempt, 3.3&#215; inside</text>
 
-            <text x="16" y="224" fill="currentColor" font-weight="600">Introduce a U loop</text>
-            <rect x="330" y="210" width="44" height="20" fill="var(--good)" opacity=".95"/>
-            <text x="384" y="225" font-size="12" font-weight="700" fill="var(--good)" font-family="ui-monospace,Consolas,monospace">0.15 — SAFEST · stress at the loop centre</text>
+            <text x="16" y="224" fill="currentColor" font-weight="600">+2 &#215; 2 m U loop, L = 9.5 m</text>
+            <rect x="330" y="210" width="30" height="20" fill="var(--good)" opacity=".95"/>
+            <text x="600" y="225" font-size="12" font-weight="700" fill="var(--good)" font-family="ui-monospace,Consolas,monospace">&#160;29.3 &mdash; exempt, 7.2&#215; inside</text>
 
-            <text x="16" y="268" fill="currentColor" font-weight="600">Introduce a bellows</text>
-            <rect x="330" y="254" width="30" height="20" fill="var(--steel)" opacity=".55"/>
-            <text x="370" y="269" font-size="12" font-weight="700" fill="var(--steel)" font-family="ui-monospace,Consolas,monospace">stresses uniform · deflection none — but see Module 21</text>
+            <text x="16" y="268" fill="currentColor" font-weight="600">+3 &#215; 2 m U loop, L = 11.5 m</text>
+            <rect x="330" y="254" width="17" height="20" fill="var(--steel)" opacity=".55"/>
+            <text x="600" y="269" font-size="12" font-weight="700" fill="var(--steel)" font-family="ui-monospace,Consolas,monospace">&#160;16.7 &mdash; exempt, 12.7&#215; inside</text>
           </g>
-          <line x1="330" y1="56" x2="330" y2="282" stroke="currentColor" opacity=".35"/>
+          <line x1="330" y1="60" x2="330" y2="286" stroke="currentColor" opacity=".35"/>
         </svg>
-        <figcaption>Fig. 13 — This is why U loops exist in pipe routing. The same line, the same temperature, four layouts: the ratio falls from 1.17 to 0.15 with no change to pipe, material or wall thickness. Flexibility is bought with geometry, and geometry is free at the drawing stage and expensive after erection.</figcaption>
+        <figcaption>Fig. 13 — This is why U loops exist in pipe routing. The same two anchors, the same pipe, the same temperature: U and y never change, only the developed length L does, and the criterion falls as 1/(L−U)². Four metres of extra pipe moves a routing from "formal analysis required" to eight times inside the exemption. Flexibility is bought with geometry, and geometry is free at the drawing stage and expensive after erection. <b>Read the direction carefully: a HIGH number is a STIFF system.</b></figcaption>
       </div>
       <div class="flag">
         <span class="label">Deflection matters as much as stress</span>
@@ -2793,14 +2889,24 @@ ALLOWABLE STRESS = 165.5 MPa
         <li><span class="term">N</span> — equivalent number of full displacement cycles over the expected service life.</li>
       </ul>
       <div class="worked">
-        <span class="label">Worked — S_A for a line allowable 110.3 MPa from −28.89 °C to 260 °C</span>
-        <div class="calc">S_c at 21 °C  = 110.3 MPa
-S_h at 100 °C = 110.3 MPa      f = 1.0
+        <span class="label">Worked — S_A for an A106 Gr B line, 21 °C installed, 150 °C operating</span>
+        <div class="calc">§302.3.5(d), Eq. (1a):  S_A = f (1.25 S_c + 0.25 S_h)
 
-S_A = 1.0 × (1.25 × 110.3 + 0.25 × 110.3)
-    = 1.5 × 110.3 = <span class="result">165.45 MPa</span>
+S_c at 21 °C  = 137.9 MPa   (B31.3 Table A-1, A106 Gr B)
+S_h at 150 °C = 137.9 MPa   (A106 Gr B is flat at 20.0 ksi to ≈ 340 °C)
+f = 1.0                      (≤ 7,000 equivalent full cycles)
 
-The same value appears in the CAEPIPE output table — hand calculation confirmed.</div>
+S_A = 1.0 × (1.25 × 137.9 + 0.25 × 137.9)
+    = 1.0 × 1.5 × 137.9 = <span class="result">206.85 MPa</span>
+
+The 1.5 shortcut only holds when S_c = S_h. Once the hot allowable has
+fallen below the cold one — any austenitic, or carbon steel above
+≈ 340 °C — the two terms must be carried separately.
+
+CARRY IT FORWARD into the §319.4.1(c) exemption constant:
+  E_a = 203,000 MPa (Table C-6 at 21 °C)
+  K₁ = 208,000 × S_A / E_a = 208,000 × 206.85 / 203,000
+     = <span class="result">211.9 (mm/m)²</span></div>
       </div>
 
       <h3>The basic allowable stress <span class="ref">B31.3 §302.3</span> — the lowest of seven</h3>
@@ -2839,29 +2945,40 @@ The same value appears in the CAEPIPE output table — hand calculation confirme
       </div>
       <p style="font-size:.88rem;color:var(--ink-soft);">Where <b>y</b> = resultant of total displacement strains (mm), <b>L</b> = developed pipe length between anchors (m), <b>U</b> = straight-line distance between anchors (m). <b>⚠ The criterion applies to non-cyclic service — fewer than 7,000 total cycles.</b></p>
       <div class="worked">
-        <span class="label">Worked — the exemption check, and what happens when you remove legs</span>
-        <div class="calc">NPS 10 / DN 250 Sch 40, A53 Gr A. D_o = 273 mm, t = 9.27 mm.
-Design 200 °C, installed 21 °C. Linear expansion 20→200 °C = 2.3 mm/m.
-S_c = S_h = 110 MPa, f = 1.0 → S_A = 165 MPa;  E_a = 202,016 MPa
-K₁ = 208,000 × 165 / 202,016 = <span class="result">169.89 (mm/m)²</span>
+        <span class="label">Worked — the exemption check, and what a loop is worth</span>
+        <div class="calc">NPS 8 Sch 40 A106 Gr B, D_o = 219.1 mm. Installed 21 °C, design 150 °C.
+Δ = 1.55 mm/m (Table C-1) · S_A = 206.85 MPa · E_a = 203,000 MPa
+K₁ = 208,000 × 206.85/203,000 = <span class="result">211.9 (mm/m)²</span>
 
-── SEVEN-LEG ROUTING ────────────────────────────────────────────
-ΣZ = −65 m · ΣX = +65 m · ΣY = −30 m
-U = √(65²+65²+30²) = 96.69 m      L = 65+65+30 = 160 m
-Δ = 2.3 × each: 149.5, 149.5, 69 mm  →  y = √(27,111) = 164.65 mm
-D_o·y/(L−U)² = 273 × 164.65 / (63.31)² = <span class="result">11.21</span>
-<span class="result">11.21 ≪ 169.89 → SAFE, no formal analysis required</span>   CAEPIPE max ratio 0.09
+Criterion §319.4.1(c):   D_o · y / (L − U)²  ≤  K₁
+  L = developed length of pipe between anchors, m
+  U = straight-line anchor-to-anchor distance, m
+  y = resultant of the free thermal movements, mm
 
-── FIVE-LEG ROUTING (same pipe, fewer legs) ─────────────────────
-ΣZ = −35 m · ΣX = +35 m · ΣY = −20 m
-U = √(2,850) = 53.385 m           L = 90 m
-y = √(15,076.5) = 122.79 mm
-D_o·y/(L−U)² = 273 × 122.79 / (36.615)² = <span class="result">25.0</span>
-<span class="result">25.0 ≪ 169.89 → still SAFE</span>                    CAEPIPE max ratio 0.11
+── ROUTING A — the direct run ───────────────────────────────────
+Three legs: 2.5 m east, 1.8 m north, 1.2 m down
+  L = 2.5 + 1.8 + 1.2 = 5.5 m
+  U = √(2.5² + 1.8² + 1.2²) = √(6.25 + 3.24 + 1.44) = 3.306 m
+  y = √((2.5Δ)² + (1.8Δ)² + (1.2Δ)²) = Δ·U = 1.55 × 3.306 = 5.124 mm
+  D_o·y/(L−U)² = 219.1 × 5.124 / (5.5 − 3.306)²
+               = 1,122.7 / 4.813 = <span class="result">233.3</span>
+  <span class="result">233.3 &gt; 211.9 → NOT EXEMPT. Formal analysis required.</span>
+  Over by only 10% — close enough that a reviewer who rounds U to
+  3.3 m and y to 5.1 mm gets 231 and still fails. Do not round into
+  a pass.
 
-THE LESSON: dropping from seven legs to five raised the criterion
-from 11.21 to 25 and the software ratio from 0.09 to 0.11 —
-<span class="result">fewer pipe legs means LESS flexibility.</span></div>
+── ROUTING B — same two anchors, one 2 m × 2 m loop added ───────
+U and y are UNCHANGED (the endpoints did not move); only L grew.
+  L = 5.5 + 4.0 = 9.5 m
+  D_o·y/(L−U)² = 1,122.7 / (9.5 − 3.306)² = 1,122.7 / 38.365
+               = <span class="result">29.3</span>
+  <span class="result">29.3 ≪ 211.9 → EXEMPT</span>
+
+THE LESSON: the criterion goes as 1/(L − U)². Adding 4 m of pipe
+between the same two points cut the number by a factor of 8 —
+<span class="result">flexibility is bought with developed length, not with pipe strength.</span>
+And read the failure direction correctly: a HIGH number is a STIFF
+system. The criterion is a ceiling, not a target.</div>
       </div>
 
       <h3>Computing the displacement stress range <span class="ref">§319.4.4</span></h3>
@@ -2890,7 +3007,7 @@ from 11.21 to 25 and the software ratio from 0.09 to 0.11 —
 
       <div class="field">
         <span class="label">Field application — reviewing a subcontractor's stress report</span>
-        <p>The exemption criterion above is the fastest sanity check available on someone else's work. It needs only <b>D_o, the routing leg lengths, the thermal expansion from Table C1M, and S_A</b> — all of which are on the line list and the isometric. Run it before opening the software output: if <code>D_o·y/(L−U)²</code> comes out an order of magnitude below K₁, a reported ratio near 1.0 is a modelling error, not a real result. Conversely, where the criterion is close to K₁, the formal analysis is genuinely load-bearing and the model's anchor and support assumptions deserve line-by-line review. The two worked checks above bracket the range — 11.21 and 25.0 against a K₁ of 169.89 — and both came back with software ratios under 0.11.</p>
+        <p>The exemption criterion above is the fastest sanity check available on someone else's work. It needs only <b>D_o, the routing leg lengths, the thermal expansion from Table C1M, and S_A</b> — all of which are on the line list and the isometric. Run it before opening the software output: if <code>D_o·y/(L−U)²</code> comes out an order of magnitude below K₁, a reported ratio near 1.0 is a modelling error, not a real result. Conversely, where the criterion is close to K₁, the formal analysis is genuinely load-bearing and the model's anchor and support assumptions deserve line-by-line review. The two worked routings above bracket the range — <b>233.3 and 29.3 against a K₁ of 211.9</b> — and they bracket it deliberately: one fails the screen by 10%, the other clears it eightfold, and the only thing that changed was four metres of developed length between the same two anchors.</p>
       </div>
     </section>
     <!-- ============ MODULE 20 ============ -->
@@ -3072,7 +3189,7 @@ from 11.21 to 25 and the software ratio from 0.09 to 0.11 —
       <div class="module-head"><span class="modnum">21</span><h2>Expansion Joints</h2></div>
       <div class="module-meta">Digest §B.17 · When one is needed → slip vs bellows → four movements → bellows terminology → the eight types</div>
 
-      <p>Module 19 showed that a U loop takes the stress ratio from 1.17 to 0.15. An expansion joint is what you reach for <b>when space does not allow the loop</b> — and it carries its own constraints in exchange.</p>
+      <p>Module 19 showed that adding a 2 m × 2 m loop takes the §319.4.1(c) criterion from 233.3 to 29.3 — a factor of eight — on nothing but developed length. An expansion joint is what you reach for <b>when space does not allow the loop</b>, and it carries its own constraints in exchange.</p>
 
       <ol class="chain">
         <li>A routing may <b>lack inherent flexibility</b> because of where it has to go.</li>
@@ -3172,35 +3289,49 @@ from 11.21 to 25 and the software ratio from 0.09 to 0.11 —
       </div>
 
       <div class="worked">
-        <span class="label">Worked — jacketed pipe design, DN 100 core in DN 150 jacket</span>
-        <div class="calc">CORE   A312 TP321 austenitic SS, seamless · 400 °C · 20 bar (2 MPa) · c = 0 mm
-JACKET carbon steel alloy            · 450 °C · 30 bar (3 MPa) · c = 1.6 mm
-Both seamless → W = 1.0, E = 1.0 · Y = 0.4 (austenitic)
-Equations: §304.1.1 t_m = t + c · §304.1.2 internal pressure
+        <span class="label">Worked — jacketed line, DN 80 core in DN 150 jacket</span>
+        <div class="calc">CORE   A312 TP316 austenitic SS, seamless · 200 °C · 15 bar g (1.5 MPa) · c = 0
+JACKET A106 Gr B carbon steel, seamless · 200 °C · 10 bar g (1.0 MPa) · c = 1.6 mm
+Both seamless → E = 1.0, W = 1.0 · Y = 0.4 · §304.1.2 then §304.1.1 t_m = t + c
 
-CORE PIPE
-  S at 400 °C (Table A-1)      = 98.5 MPa
-  D_o for DN 100 (B36.19M)     = 114.3 mm
-  t_m                          = <span class="result">1.15 mm</span>
-  Sch 5S = 2.11 mm → after mill tolerance 1.85 mm
-  <span class="result">1.85 &gt; 1.15 → Schedule 5S SUFFICIENT</span>
+CORE PIPE — DN 80, D_o = 88.9 mm (B36.19M)
+  S at 200 °C ≈ 115 MPa  <b>(Table A-1 — verify against the edition in force)</b>
+  t   = P·D/(2(S·E·W + P·Y)) = 1.5 × 88.9 / (2(115 + 1.5×0.4))
+      = 133.35 / 231.2 = <span class="result">0.577 mm</span>     t_m = 0.577 mm (c = 0)
+  Sch 5S = 2.11 mm → 1.846 mm after 12.5% mill tolerance
+  <span class="result">1.846 &gt; 0.577 → Sch 5S is 3.2× the internal-pressure requirement</span>
+  Sensitivity: HALVE the allowable to 57.5 MPa and t_m is still only
+  1.148 mm. <span class="result">Internal pressure does not govern this pipe at all —
+  so an argument over the exact Table A-1 value changes nothing.</span>
 
-JACKET PIPE
-  S (Table A-1) = 8,700 psi     ≈ 60 MPa
-  D_o for DN 150               = 168.3 mm
-  t                            = 4.125 mm
-  t_m = 4.125 + 1.6            = <span class="result">5.725 mm</span>
-  Sch 5S  = 2.77 → 2.424 mm after tolerance   <span class="result">2.424 &lt; 5.725 → NOT sufficient</span>
-  Sch 40S = 7.11 → 6.22 mm after tolerance    <span class="result">6.22 &gt; 5.725 → SUFFICIENT</span>
+JACKET PIPE — DN 150, D_o = 168.3 mm (B36.10M)
+  S at 200 °C = 137.9 MPa (A106 Gr B, flat at 20.0 ksi to ≈ 340 °C)
+  t   = 1.0 × 168.3 / (2(137.9 + 1.0×0.4)) = 168.3/276.6 = 0.609 mm
+  t_m = 0.609 + 1.6 = <span class="result">2.209 mm</span>  — <b>the corrosion allowance is
+  2.6× the pressure thickness</b>
+  Sch 10 = 3.40 mm → 2.975 mm after tolerance  <span class="result">2.975 &gt; 2.209 → SUFFICIENT</span>
 
-CORE RE-CHECK UNDER EXTERNAL PRESSURE (BPVC VIII-1 UG-28/29/30)
-  Take L/D_o = 50 · t = 1.85 mm → D_o/t = 61.78 → into the UG charts
+CORE RE-CHECK UNDER EXTERNAL PRESSURE — the case that actually bites
+Jacket at 10 bar with the core drained for maintenance → the core
+sees 1.0 MPa of EXTERNAL pressure, and §304.1.3 sends you to
+BPVC VIII-1 UG-28.
+  t = 1.846 mm → D_o/t = 48.15 · take L/D_o = 50
+  Long-cylinder estimate: A ≈ 1.1/(D_o/t)² = 4.74×10⁻⁴
+  Elastic region, B = A·E/2 with E ≈ 183,000 MPa → B ≈ 43.4 MPa
+  P_a = 4B/(3(D_o/t)) = <span class="result">≈ 1.20 MPa ≈ 12 bar</span>
+  <b>Estimate only — read Fig. G and Fig. HA-3 for the real A and B.</b>
+  <span class="result">Margin ≈ 1.2× against 10 bar, versus 3.2× on internal pressure.
+  Collapse governs. Interlock the jacket so it cannot be pressurised
+  against a drained core, or step the core to Sch 10S.</span>
 
-<span class="result">ANSWER: core DN 100 Sch 5S · jacket DN 150 Sch 40S</span></div>
+ANNULUS: radial gap = (168.3/2 − 3.40) − 88.9/2 = <span class="result">36.30 mm</span>
+Enough for spacers and weld access; confirm against the spacer detail.
+
+<span class="result">ANSWER: core DN 80 Sch 5S (collapse-limited) · jacket DN 150 Sch 10</span></div>
       </div>
       <div class="flag">
-        <span class="label">An inconsistency in the source worked example</span>
-        The jacket pressure design above uses the <b>basic allowable stress at 400 °C</b> although the jacket design temperature is stated as <b>450 °C</b>. Taking S at the lower temperature is unconservative. Re-run this with S at 450 °C before using the method on a real jacketed line. (The unit chain "8,700 psi = 600 bar = 60 MPa" is itself correct; only the intermediate "610×10⁵ Pa" spoken in the lecture is a slip.)
+        <span class="label">Take S at the design temperature, not the one that suits you</span>
+        The most common error in a jacketed-pipe calculation is taking the basic allowable stress at the <b>process</b> temperature when the jacket design temperature is higher — or the reverse on the core, which the jacket heats. Both pipes are designed at <b>their own</b> design temperature, and on a steam-jacketed line the core's design temperature is set by the jacket, not by the product. Taking S at the lower temperature is unconservative, and on austenitic material the error grows fast above 300 °C. Also check the unit chain end to end: a jacket allowable quoted as "8,700 psi" is 60.0 MPa, not 600 bar and not 610 × 10⁵ Pa.
       </div>
 
       <h3>Vibration — two sources, two paths, one amplifier</h3>
@@ -4875,7 +5006,7 @@ extrados thickness against forming thinning, which the equation does not cover.<
 
     <details class="q">
       <summary><span class="qn">Q7</span> A parallel network check comes back with total flow rate 0.14 m³/s neglecting fittings. Should you report that number?</summary>
-      <div class="answer"><span class="ans-final">No — go back and add minor losses before reporting anything.</span> The course's own worked example showed a ~21% reduction in total flow (0.1396 → 0.11 m³/s) once fitting losses were included, driven almost entirely by one globe valve. Skipping minor losses on a parallel or branching check isn't a minor rounding error — it can overstate capacity by 20%+.</div>
+      <div class="answer"><span class="ans-final">No — go back and add minor losses before reporting anything.</span> On the two-branch network in Module 03, giving each branch its realistic fitting inventory (ΣK = 8.85 and 4.85) cut total flow from <b>0.0200 to 0.0155 m³/s — 22.7%</b> — with the fittings accounting for 42% and 37% of each branch's resistance. Skipping minor losses on a parallel or branching check isn't a rounding error; it can overstate capacity by 20%+. And the trap within the trap: the <b>split</b> hardly moved (32.7/67.3 → 31.6/68.4), so a plausible-looking split is no evidence that the total is right.</div>
     </details>
 
     <details class="q">
@@ -4980,8 +5111,8 @@ extrados thickness against forming thinning, which the equation does not cover.<
     </details>
 
     <details class="q">
-      <summary><span class="qn">Q27</span> A Class 300 flange is rated 48.6 bar. The line runs at 30 bar and 500 °C. Safe?</summary>
-      <div class="answer"><span class="ans-final">You cannot tell from that number, and the answer is probably no.</span> 48.6 bar is the rating at <b>50 °C</b>. For the same Group 3.14 material at <b>538 °C</b> the allowable falls to <b>25.2 bar</b> — roughly half. At 500 °C, 30 bar is very likely over the derated limit. Two rules follow: <b>interpolation within a class for an intermediate temperature IS allowed</b>, so you can interpolate to 500 °C; but <b>interpolation between classes is NOT permitted</b>, so if Class 300 fails you move to Class 600, not to something in between. Also note that above ~420 °C the facing should be <b>RTJ</b>, not RF.</div>
+      <summary><span class="qn">Q27</span> A Class 300 flange is rated 51.1 bar. The line runs at 40 bar and 400 °C. Safe?</summary>
+      <div class="answer"><span class="ans-final">No — and the 51.1 bar was never the number to check against.</span> 51.1 bar is the Group 1.1 Class 300 rating at <b>ambient (−29 to 38 °C)</b>. At the 400 °C design temperature the same flange is rated <b>34.7 bar</b>, so 40 bar is over the limit by 15%. Three rules follow. <b>(1)</b> Read the rating at the design temperature, never at ambient. <b>(2) Interpolation within a class between two tabulated temperatures IS allowed</b>, so an intermediate temperature is legitimate; <b>interpolation between classes is NOT permitted</b>, so when Class 300 fails you move to Class 600 — 69.4 bar at 400 °C — not to something in between. <b>(3)</b> Check the material group before the class: the same Class 300 in a different group derates on a different curve entirely. Also note that above ≈ 420 °C the facing should be <b>RTJ</b>, not RF.</div>
     </details>
 
     <details class="q">
@@ -5012,13 +5143,13 @@ extrados thickness against forming thinning, which the equation does not cover.<
     <h3 style="margin-top:32px;font-size:1.02rem;">Stress, flexibility and support</h3>
 
     <details class="q">
-      <summary><span class="qn">Q33</span> Sustained-load stress on a 2 m span comes out at 8.25 MPa. Pipe, insulation and fluid together contribute under 1 MPa. Where did the rest come from, and what does that tell you?</summary>
-      <div class="answer">A single <b>1,765 kg gate valve at mid-span</b>, converted to an equivalent distributed load of <b>25,972 N/m</b> against 2,573 N/m for everything else combined. <span class="ans-final">Point loads dominate sustained bending — valve and specialty locations drive support placement, not pipe weight.</span> The design consequence is the maintenance case from Module 18: when that valve is removed, the load distribution changes entirely, and a support scheme designed only for the operating case can leave a span unsupported under its own weight.</div>
+      <summary><span class="qn">Q33</span> Sustained bending stress on a 3 m anchored span comes out at 4.59 MPa. Pipe, insulation and water together contribute 2.18 MPa. Where did the rest come from — and what has the question not asked you about?</summary>
+      <div class="answer">A single <b>180 kg valve at mid-span</b>. On an equal-moment basis (W·L/8 = w·L²/12) it converts to an equivalent UDL of <b>882.9 N/m against 802.1 N/m for the pipe, insulation and water combined</b> — one component outweighing everything else on the span, and contributing 2.40 MPa of the 4.59. Point loads dominate sustained bending, which is why valve and specialty locations drive support placement, not pipe weight. <span class="ans-final">What the question has not asked about is pressure.</span> At 25 bar the longitudinal pressure stress P·D_o/4t is <b>16.74 MPa</b> — nearly four times all the dead weight put together — and §302.3.5(c) checks the <i>sum</i>, 21.33 MPa, against S_h. A candidate who only chases the valve has answered half the question. The design consequence is the maintenance case from Module 18: when that valve is removed the load distribution changes entirely, and a support scheme designed only for the operating case can leave a span unsupported under its own weight.</div>
     </details>
 
     <details class="q">
-      <summary><span class="qn">Q34</span> A 16-inch carbon steel line runs at 100 °C, installed at 21 °C, fully anchored at both ends. How much force do the anchors see, and is the routing acceptable?</summary>
-      <div class="answer"><b>F_c = A_p · E · α = 0.011887 × 198,000 MPa × 0.001 = 2.35 million newtons</b>, and the induced longitudinal stress is <b>E·α = 198 MPa</b> (CAEPIPE: 193.9 MPa). Against an allowable of <b>165.5 MPa</b>, <span class="ans-final">the routing is NOT safe.</span> Note the scale: a 79 °C rise on a restrained line produces roughly <b>four times</b> the stress that 38 bar of internal pressure produced on the same pipe. The fix is geometry, not wall thickness — changing the nozzle orientation takes the ratio to 0.65, and a U loop takes it to 0.15.</div>
+      <summary><span class="qn">Q34</span> An NPS 8 Sch 40 carbon steel line runs at 150 °C, installed at 21 °C, fully anchored at both ends. How much force do the anchors see, and is the routing acceptable?</summary>
+      <div class="answer">Take Δ = 1.55 mm/m from Table C-1 (total expansion 21 → 150 °C) and E = 199,000 MPa from Table C-6. The pipe cannot move, so the free expansion becomes strain: <b>S_L = E·ε = 199,000 × 1.55×10⁻³ = 308.4 MPa</b> and <b>F_c = A_p·S_L = 0.0054203 × 308.4 MPa = 1.67 million newtons (170 tonne-force)</b>. Against an A106 Gr B allowable of <b>137.9 MPa</b> at temperature, <span class="ans-final">the routing is NOT acceptable — exceeded 2.24×.</span> Two things to notice. <b>The span length is absent from the answer:</b> a fully restrained straight run develops the same stress whether it is 3 m or 300 m, so length buys nothing — only a change of direction does. And the scale: a 129 °C rise produces roughly <b>fourteen times</b> the sustained longitudinal stress that 25 bar of internal pressure produced on the same pipe. The fix is geometry, not wall thickness — adding a 2 m × 2 m loop between the same two anchors takes the §319.4.1(c) criterion from 233.3 to 29.3.</div>
     </details>
 
     <details class="q">
@@ -5062,9 +5193,9 @@ extrados thickness against forming thinning, which the equation does not cover.<
       <li><b>Three of four courses are covered.</b> Course I → Part A · Course III → Parts B and C · Course IV → Parts D and E. <b>Course II, Two-Phase Pipe Hydraulics and Pipe Sizing, is outside this guide's scope</b> and is not included.</li>
       <li><b>Code and standard citations verified independently</b> against published references, not taken from transcript alone: the §304.1.2 thickness equation and its <code>t &lt; D/6</code> / <code>P/(SE) ≤ 0.385</code> validity limits; Table 304.1.1 Y values; Table A-1B quality factors E; the B31 series scope boundaries; ASME B36.10M dimensional data.</li>
       <li><b>Corrected in place from the source, and flagged where they appear</b> — the thick-wall trigger given as "P ≥ D<sub>o</sub>/6" (Module 28); the weld-imperfection clause given as "ASTM D 31.34" (Module 11); the unsupported "50 degrees" limit on threaded joints (Module 11); the inverted flange pressure–temperature statement (Module 13); and the spiral-serrated roughness given in millimetres rather than micrometres (Module 13).</li>
-      <li><b>Flagged, unresolved — verify against the primary standard before use.</b> Module 05 uniform-withdrawal header formula · Module 06 slow-closure ΔP<sub>r</sub> formula, Moody valve-force equation, Becker two-phase sonic-velocity equation · Module 10 ASTM designations "A15" and "A83" · Module 13 spiral-serrated roughness units · Module 14 stud bolt length grouping · Module 16 gate valve service limits (−20 °C/60 °C/16 bar) and inconsistent K values · Module 20 rigid-frame gap and deflection limits · Module 22 jacket allowable stress taken at 400 °C against a 450 °C design temperature.</li>
-      <li><b>Computed here, not extracted.</b> The Moody diagram in Module 02 is generated by solving the Colebrook equation to convergence at each Reynolds number. The worked examples in Modules 28 and 29 are calculated from the code equations using A106 Gr B allowable stress and demonstrate method only — verify S at design temperature from Table A-1 for any real application.</li>
-      <li><b>Not reproduced.</b> The source lectures' figures, on-screen tables and photographs exist only as image embeds and are not in the digest: Crane f<sub>T</sub> and equivalent-length tables, full B36.10M/B36.19M dimension tables, B16.5 pressure–temperature rating tables, the support-spacing table, and the partially-filled-flow nomographs. Where those are needed, go to the standard. All diagrams in this guide are drawn here from the described geometry and data.</li>
+      <li><b>Flagged, unresolved — verify against the primary standard before use.</b> Module 05 uniform-withdrawal header formula · Module 06 slow-closure ΔP<sub>r</sub> formula, Moody valve-force equation, Becker two-phase sonic-velocity equation · Module 10 ASTM designations "A15" and "A83" · Module 13 spiral-serrated roughness units · Module 14 stud bolt length grouping · Module 16 gate valve service limits (−20 °C/60 °C/16 bar) · Module 20 rigid-frame gap and deflection limits.</li>
+      <li><b>Computed here, not extracted.</b> <b>Every worked example in this guide is constructed and solved here</b>, not taken from a third-party problem set: the setups are chosen to carry a specific teaching point, and the arithmetic is computed to convergence rather than quoted. The Moody diagram in Module 02 is generated by solving the Colebrook equation at each Reynolds number; the Hardy Cross network in Module 03 is iterated to a closed loop sum; the flexibility ladder in Fig. 13 is the §319.4.1(c) criterion evaluated at five developed lengths between the same two anchors. Allowable stresses, moduli and expansion coefficients are inputs taken from the named code table and <b>flagged where the value is indicative</b> — verify S at the design temperature from Table A-1 for any real application.</li>
+      <li><b>Not reproduced.</b> No figure, on-screen table or photograph from the source lectures appears here. Where this guide needs tabulated data it does not hold — Crane f<sub>T</sub> and equivalent-length tables, the full B36.10M/B36.19M dimension tables, the support-spacing table, the partially-filled-flow nomographs — it says so and points to the standard rather than inventing values. The one deliberate exception is the <b>six-column Group 1.1 extract from B16.5 Table 2-1.1</b> in Module 13, which is needed to make the derating point at all; it is taken from the published standard, and the worked example shows it cross-checked against the customary (psig) column by unit conversion so the reader can confirm it without the book in hand. All diagrams in this guide are drawn here from the described geometry and data.</li>
     </ol>
   </section>
 

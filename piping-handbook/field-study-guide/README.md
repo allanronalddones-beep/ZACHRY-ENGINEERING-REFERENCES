@@ -10,9 +10,11 @@ no network.
 **Live:** <https://allanronalddones-beep.github.io/ZACHRY-ENGINEERING-REFERENCES/piping-handbook/field-study-guide/>
 
 > ⚠ **Read [NOTICE.md](NOTICE.md) before sharing that link.** Unlike the rotating equipment
-> references, this guide was compiled from a third-party training course, and several
-> worked examples retain that course's problem setups. Until the owner settles the
-> position set out in the notice, treat this as **internal reference material**.
+> references, this guide's scope, module sequence and teaching points came from a
+> third-party training course. **The eighteen worked examples that carried that course's
+> problem setups have been rewritten**, so all twenty-three in the guide are now
+> constructed and solved here — and the guide is cleared for the public site. The notice sets out what came from where, which values are
+> indicative, and the nine items still flagged as unverified.
 
 ---
 
